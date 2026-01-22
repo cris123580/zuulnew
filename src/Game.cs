@@ -4,9 +4,16 @@ class Game
 {
 	// Private fields
 	private Parser parser;
+	private Player player;
 	private Room currentRoom;
 
 	// Constructor
+	public Game()
+	{
+		parser = new Parser();
+		player = new Player();
+		CreateRooms();
+	}
 	
 	// Initialise the Rooms (and the Items)
 	private void CreateRooms()
@@ -21,13 +28,13 @@ class Game
 		// Initialise room exits
 		outside.AddExit("east", theatre);
 		outside.AddExit("south", lab);
-		outside.AddExit("west", pub);
+		outside.AddExit("up", pub);
 
 		theatre.AddExit("west", outside);
 
 
 		pub.AddExit("east", outside);
-
+		pub.AddExit("down", outside);
 		lab.AddExit("north", outside);
 		lab.AddExit("east", office);
 
